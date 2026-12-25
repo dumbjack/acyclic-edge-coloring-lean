@@ -1,0 +1,73 @@
+version: "v0.4"
+
+project:
+  name: "Acyclic Edge Coloring Conjecture (maxDegree_le_three Variant)"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the `maxDegree_le_three` variant of
+    the Acyclic Edge Coloring Conjecture (Burnstein 1979; Alon–Sudakov–Zaks 2001):
+    every finite simple graph G with maximum degree Δ(G) ≤ 3 admits an acyclic edge
+    coloring with at most Δ(G) + 2 colors, matching
+    AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture.variants.maxDegree_le_three
+    in google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "Every 4-valent graph has an acyclic 5-coloring (Burnstein 1979) and Acyclic edge colorings of graphs (Alon, Sudakov, Zaks 2001)"
+    location: "https://doi.org/10.1002/jgt.1014"
+    type: "paper"
+    relationship: background
+    note: "Establishes the acyclic edge coloring conjecture a'(G) ≤ Δ(G) + 2 for graphs with maximum degree at most 3."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors the edge-coloring definitions and maxDegree_le_three variant verbatim."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture.variants.maxDegree_le_three
+    by edge-count induction and local single-edge recoloring (without Kempe chains) for Δ ≤ 3.
+    Does not address the general acyclic edge coloring conjecture for Δ ≥ 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["AI-assisted Lean 4 formalization"]
+      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize an elementary local-recoloring inductive proof of AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture.variants.maxDegree_le_three in Lean 4.36.0 and verify via Comparator."
+  spend_usd: "not tracked"
+  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None for acyclic_edge_coloring_conjecture.variants.maxDegree_le_three; mirrors the definitions from EdgeColouring.lean and theorem statement verbatim from AcyclicEdgeColoringConjecture.lean."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry in Solution, and only the three standard Lean axioms."
+
+alignment:
+  namespace: AcyclicEdgeColoringConjecture
+  statements:
+    - source: "Formal Conjectures AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture.variants.maxDegree_le_three"
+      lean: "AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture.variants.maxDegree_le_three"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "M. I. Burnstein, Noga Alon, Benny Sudakov, Ayal Zaks, Formal Conjectures authors, Lean and Mathlib contributors."
