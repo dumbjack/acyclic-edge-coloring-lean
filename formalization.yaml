@@ -18,18 +18,28 @@ classification:
   msc2020: ["05C15"]
 
 sources:
-  - title: "Every 4-valent graph has an acyclic 5-coloring (Burnstein 1979) and Acyclic edge colorings of graphs (Alon, Sudakov, Zaks 2001)"
-    location: "https://doi.org/10.1002/jgt.1014"
-    type: "paper"
+  - title: "Every 4-valent graph has an acyclic 5-coloring"
+    authors: ["M. I. Burnstein"]
+    location: "Soobšč. Akad. Nauk Gruzin. SSR 93 (1979), 21–24 (in Russian)"
+    type: paper
     relationship: background
-    note: "Establishes the acyclic edge coloring conjecture a'(G) ≤ Δ(G) + 2 for graphs with maximum degree at most 3."
+    note: "Acyclic vertex coloring applied to the line graph gives the five-color bound for subcubic graphs."
+  - title: "Acyclic edge colorings of graphs"
+    authors: ["Noga Alon", "Benny Sudakov", "Ayal Zaks"]
+    location: "https://doi.org/10.1002/jgt.1010"
+    type: paper
+    relationship: background
+    note: "Journal of Graph Theory 37 (2001), 157–167. Source for the general conjecture. The Lean proof treats maximum degree at most three by local recoloring."
   - title: "google-deepmind/formal-conjectures (FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean)"
     location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean"
     type: "repository"
     relationship: adapts
     note: "Reference Formal Conjectures statement; Challenge.lean mirrors the edge-coloring definitions and maxDegree_le_three variant verbatim."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
 
 status:
   scope: >-
@@ -43,8 +53,8 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["AI-assisted Lean 4 formalization"]
-      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      models: ["Gemini Neon"]
+      framework: "Agent workflow for Lean 4 proof generation, debugging and verification"
       tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
       cost:
         wall_time: "not tracked"
@@ -52,7 +62,7 @@ automation:
         hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
       prompting_notes: "Formalize an elementary local-recoloring inductive proof of AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture.variants.maxDegree_le_three in Lean 4.36.0 and verify via Comparator."
   spend_usd: "not tracked"
-  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+  notes: "Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical review is claimed."
 
 fidelity:
   divergences: "None for acyclic_edge_coloring_conjecture.variants.maxDegree_le_three; mirrors the definitions from EdgeColouring.lean and theorem statement verbatim from AcyclicEdgeColoringConjecture.lean."

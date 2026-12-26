@@ -1,6 +1,6 @@
 # Acyclic Edge Coloring Conjecture (`maxDegree_le_three` Variant) in Lean 4
 
-Lean 4.36.0 formalization of the `maxDegree_le_three` variant of the Acyclic Edge Coloring Conjecture (Burnstein 1979; Alon–Sudakov–Zaks 2001): every finite simple graph $G$ with maximum degree $\Delta(G) \le 3$ admits an acyclic edge coloring with at most $\Delta(G) + 2$ colors.
+Lean 4.36.0 formalization of the `maxDegree_le_three` variant of the Acyclic Edge Coloring Conjecture (Burnstein 1979; [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010)): every finite simple graph $G$ with maximum degree $\Delta(G) \le 3$ admits an acyclic edge coloring with at most $\Delta(G) + 2$ colors.
 
 ## Main Result
 
@@ -37,3 +37,7 @@ The proof handles $\Delta(G) \in \{0, 1, 2, 3\}$ directly:
 ## License
 
 Apache-2.0
+
+## Proof development
+
+Hong Haomiao (洪浩淼) directed the project and maintains this repository. Gemini Neon generated and debugged the Lean proofs. Agents checked the target statements and ran the verification workflow.
